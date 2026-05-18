@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rimba Seni Visual Tahun 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Light jungle green */
+            overflow-x: hidden;
+        }
+        .font-heading { font-family: 'Luckiest Guy', cursive; }
+        
+        .jungle-gradient {
+            background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+        }
+        
+        .card-rimba {
+            background: rgba(255, 255, 255, 0.9);
+            border: 4px solid #16a34a;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card-rimba:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Multimedia & CASPER: Contrast & Emphasis */
+        .btn-primary {
+            background: #f59e0b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 800;
+            border-bottom: 4px solid #b45309;
+            transition: all 0.2s;
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .leaf-pattern {
+            background-image: url("https://www.transparenttextures.com/patterns/leaves.png");
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .overlay-jungle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            border: 15px solid #064e3b;
+            border-image: linear-gradient(#064e3b, #166534) 30;
+        }
+    </style>
+</head>
+<body class="leaf-pattern">
+
+    <div id="app" class="min-h-screen flex flex-col items-center p-4 md:p-8">
+        
+        <!-- Header -->
+        <header class="w-full max-w-4xl flex justify-between items-center mb-8 z-10">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-green-700 rounded-full flex items-center justify-center text-white text-2xl shadow-lg">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h1 class="text-2xl md:text-4xl font-heading text-green-900 tracking-wide">RIMBA SENI VISUAL</h1>
+            </div>
+            <div id="score-display" class="hidden bg-yellow-400 px-4 py-2 rounded-full font-bold text-green-900 shadow-md">
+                SKOR: <span id="current-score">0</span>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="w-full max-w-5xl flex-grow z-10">
+            
+            <!-- Menu Utama -->
+            <div id="menu-screen" class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fadeIn">
+                <!-- Card Teori -->
+                <div onclick="showSection('teori')" class="card-rimba p-6 flex flex-col items-center cursor-pointer group">
+                    <div class="w-24 h-24 jungle-gradient rounded-full flex items-center justify-center text-white text-4xl mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-green-800">DUNIA TEORI</h2>
+                    <p class="text-center text-sm text-gray-600 mt-2">Pelajari Rupa, Bentuk, Warna & Kesatuan.</p>
+                </div>
+
+                <!-- Card Teknik -->
+                <div onclick="showSection('teknik')" class="card-rimba p-6 flex flex-col items-center cursor-pointer group">
+                    <div class="w-24 h-24 bg-orange-500 rounded-full flex items-center justify-center text-white text-4xl mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-green-800">BENGKEL TEKNIK</h2>
+                    <p class="text-center text-sm text-gray-600 mt-2">Kolaj, Montaj & Asemblaj.</p>
+                </div>
+
+                <!-- Card Permainan/Kuiz -->
+                <div onclick="showSection('kuiz')" class="card-rimba p-6 flex flex-col items-center cursor-pointer group">
+                    <div class="w-24 h-24 bg-red-500 rounded-full flex items-center justify-center text-white text-4xl mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-green-800">MISI RIMBA</h2>
+                    <p class="text-center text-sm text-gray-600 mt-2">Uji minda dan kreativiti anda!</p>
+                </div>
+            </div>
+
+            <section id="teori-screen" class="hidden animate-fadeIn">
+                <button onclick="showSection('menu')" class="mb-4 text-green-700 font-bold flex items-center gap-2 hover:underline">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Menu
+                </button>
+                <div class="bg-white rounded-3xl p-6 shadow-xl border-t-8 border-green-600">
+                    <h2 class="text-3xl font-heading text-green-800 mb-6 text-center underline decoration-yellow-400">Bahasa Seni Visual</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="p-4 bg-green-50 rounded-xl border-l-4 border-green-500">
+                            <h3 class="text-xl font-bold text-green-700 flex items-center gap-2">
+                                <span class="bg-green-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span> RUPA
+                            </h3>
+                            <p class="mt-2 text-gray-700">Rupa ialah pertemuan antara permulaan garisan dengan penghujung garisan. Ia bersifat 2D (rata).</p>
+                            <div class="mt-4 flex gap-4">
+                                <div class="w-16 h-16 bg-green-200 rounded-lg flex items-center justify-center border-2 border-green-400">Rupa Organik</div>
+                                <div class="w-16 h-16 bg-green-200 flex items-center justify-center border-2 border-green-400">Rupa Geometrik</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-green-50 rounded-xl border-l-4 border-green-500">
+                            <h3 class="text-xl font-bold text-green-700 flex items-center gap-2">
+                                <span class="bg-green-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span> BENTUK
+                            </h3>
+                            <p class="mt-2 text-gray-700">Mempunyai isi padu, ruang, dan bersifat 3D. Boleh dilihat dari pelbagai sudut.</p>
+                            <div class="mt-2 text-xs font-bold text-orange-600">CONTOH: Batang pokok, sarang burung, buah-buahan rimba.</div>
+                        </div>
+
+                        <div class="p-4 bg-green-50 rounded-xl border-l-4 border-green-500">
+                            <h3 class="text-xl font-bold text-green-700 flex items-center gap-2">
+                                <span class="bg-green-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span> WARNA
+                            </h3>
+                            <p class="mt-2 text-gray-700">Warna Rimba didominasi oleh warna <strong>Hijau (Harmoni)</strong>, <strong>Coklat (Bumi)</strong>, dan warna terang bunga-bungaan (Kontra).</p>
+                        </div>
+
+                        <div class="p-4 bg-green-50 rounded-xl border-l-4 border-green-500">
+                            <h3 class="text-xl font-bold text-green-700 flex items-center gap-2">
+                                <span class="bg-green-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">4</span> KESATUAN
+                            </h3>
+                            <p class="mt-2 text-gray-700">Wujud apabila elemen seni disusun dengan harmoni dalam satu komposisi yang lengkap.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="teknik-screen" class="hidden animate-fadeIn">
+                <button onclick="showSection('menu')" class="mb-4 text-green-700 font-bold flex items-center gap-2 hover:underline">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Menu
+                </button>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border-b-8 border-yellow-500 shadow-lg">
+                        <div class="text-center mb-4">
+                            <span class="text-4xl">✂️</span>
+                            <h3 class="text-2xl font-heading text-yellow-600">KOLAJ</h3>
+                        </div>
+                        <ul class="text-sm space-y-2 text-gray-600">
+                            <li><i class="fas fa-check text-green-500"></i> Teknik tampalan bahan.</li>
+                            <li><i class="fas fa-check text-green-500"></i> Menggunakan kertas, kain, atau dedaun kering.</li>
+                            <li><i class="fas fa-check text-green-500"></i> Fokus pada tekstur permukaan.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-b-8 border-blue-500 shadow-lg">
+                        <div class="text-center mb-4">
+                            <span class="text-4xl">🖼️</span>
+                            <h3 class="text-2xl font-heading text-blue-600">MONTAJ</h3>
+                        </div>
+                        <ul class="text-sm space-y-2 text-gray-600">
+                            <li><i class="fas fa-check text-green-500"></i> Teknik memotong & menampal gambar.</li>
+                            <li><i class="fas fa-check text-green-500"></i> Gambar dari majalah/internet.</li>
+                            <li><i class="fas fa-check text-green-500"></i> Mewujudkan penceritaan baru.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-b-8 border-red-500 shadow-lg">
+                        <div class="text-center mb-4">
+                            <span class="text-4xl">📦</span>
+                            <h3 class="text-2xl font-heading text-red-600">ASEMBLAJ</h3>
+                        </div>
+                        <ul class="text-sm space-y-2 text-gray-600">
+                            <li><i class="fas fa-check text-green-500"></i> Cantuman bahan-bahan 3D.</li>
+                            <li><i class="fas fa-check text-green-500"></i> Kayu, tin, kotak, plastik.</li>
+                            <li><i class="fas fa-check text-green-500"></i> Menghasilkan karya berbentuk arca.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="kuiz-screen" class="hidden animate-fadeIn">
+                <button onclick="showSection('menu')" class="mb-4 text-green-700 font-bold flex items-center gap-2 hover:underline">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Menu
+                </button>
+                <div class="bg-white rounded-3xl p-8 shadow-2xl max-w-2xl mx-auto text-center border-4 border-green-800">
+                    <div id="quiz-container">
+                        <h2 id="question-text" class="text-2xl font-bold text-green-900 mb-8">Bersedia untuk cabaran rimba?</h2>
+                        <div id="options-container" class="grid grid-cols-1 gap-4">
+                            <button onclick="startQuiz()" class="btn-primary text-xl">MULA KUIZ SEKARANG</button>
+                        </div>
+                    </div>
+                    <div id="feedback" class="mt-6 font-bold text-xl hidden"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Info -->
+        <footer class="mt-12 text-green-800 text-sm font-medium opacity-75">
+            Pendidikan Seni Visual Tahun 6 • Tema Rimba • Berasaskan Teori CASPER & Multimedia
+        </footer>
+    </div>
+
+    <!-- Background Forest Assets (SVG based to avoid broken URLs) -->
+    <div class="fixed bottom-0 left-0 w-full flex justify-between px-4 pointer-events-none opacity-30">
+        <svg width="100" height="150" viewBox="0 0 100 150" fill="#064e3b">
+            <path d="M50 0L100 150H0L50 0Z" />
+        </svg>
+        <svg width="150" height="200" viewBox="0 0 150 200" fill="#064e3b">
+            <path d="M75 0L150 200H0L75 0Z" />
+        </svg>
+    </div>
+
+    <script>
+        let currentScore = 0;
+        let currentQuestion = 0;
+
+        const quizData = [
+            {
+                q: "Antara berikut, yang manakah merupakan ciri-ciri Rupa?",
+                o: ["Bersifat 3D dan ada isi padu", "Bersifat 2D dan rata", "Mempunyai berat", "Boleh disentuh dari semua arah"],
+                a: 1
+            },
+            {
+                q: "Teknik menyusun bahan 3D seperti kayu dan tin dipanggil teknik apa?",
+                o: ["Kolaj", "Montaj", "Asemblaj", "Guratan"],
+                a: 2
+            },
+            {
+                q: "Warna yang sering dikaitkan dengan kedamaian rimba ialah...",
+                o: ["Merah", "Ungu", "Hijau", "Hitam"],
+                a: 2
+            },
+            {
+                q: "Kesatuan dalam lukisan rimba dicapai apabila...",
+                o: ["Semua elemen disusun harmoni", "Hanya ada satu warna digunakan", "Karya kelihatan berselerak", "Hanya satu teknik digunakan"],
+                a: 0
+            }
+        ];
+
+        function showSection(sectionId) {
+            // Sembunyikan semua skrin
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('teori-screen').classList.add('hidden');
+            document.getElementById('teknik-screen').classList.add('hidden');
+            document.getElementById('kuiz-screen').classList.add('hidden');
+            document.getElementById('score-display').classList.add('hidden');
+
+            // Tunjukkan skrin terpilih
+            document.getElementById(sectionId + '-screen').classList.remove('hidden');
+            
+            if(sectionId === 'kuiz') {
+                document.getElementById('score-display').classList.remove('hidden');
+                resetQuiz();
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            currentScore = 0;
+            updateScore();
+            document.getElementById('quiz-container').innerHTML = `
+                <h2 class="text-2xl font-bold text-green-900 mb-8">Selamat Datang ke Misi Rimba!</h2>
+                <div class="flex flex-col gap-4">
+                    <button onclick="startQuiz()" class="btn-primary text-xl">MULA KUIZ SEKARANG</button>
+                </div>
+            `;
+        }
+
+        function startQuiz() {
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = quizData[currentQuestion];
+            let optionsHtml = '';
+            
+            data.o.forEach((opt, index) => {
+                optionsHtml += `
+                    <button onclick="checkAnswer(${index})" class="p-4 bg-green-50 border-2 border-green-200 rounded-xl hover:bg-green-100 hover:border-green-500 transition text-left font-bold text-green-800">
+                        ${String.fromCharCode(65 + index)}. ${opt}
+                    </button>
+                `;
+            });
+
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="mb-4 text-sm font-bold text-orange-600 uppercase tracking-widest">Soalan ${currentQuestion + 1} daripada ${quizData.length}</div>
+                <h2 class="text-2xl font-bold text-green-900 mb-8">${data.q}</h2>
+                <div class="grid grid-cols-1 gap-4">
+                    ${optionsHtml}
+                </div>
+            `;
+        }
+
+        function checkAnswer(idx) {
+            const feedback = document.getElementById('feedback');
+            feedback.classList.remove('hidden');
+            
+            if(idx === quizData[currentQuestion].a) {
+                currentScore += 25;
+                feedback.innerHTML = "✅ TEPAT SEKALI! ANDA WIRA RIMBA!";
+                feedback.className = "mt-6 font-bold text-xl text-green-600 animate-bounce";
+            } else {
+                feedback.innerHTML = "❌ OPPS! CUBA LAGI DI LAIN MASA.";
+                feedback.className = "mt-6 font-bold text-xl text-red-600";
+            }
+
+            updateScore();
+            
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+                currentQuestion++;
+                if(currentQuestion < quizData.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500);
+        }
+
+        function showResults() {
+            let message = currentScore >= 75 ? "TAHNIAH! ANDA PAKAR SENI RIMBA!" : "USAHA LAGI! RIMBA MENANTIKU.";
+            document.getElementById('quiz-container').innerHTML = `
+                <h2 class="text-4xl font-heading text-green-800 mb-4">TAMAT MISI!</h2>
+                <div class="text-6xl mb-6">🏆</div>
+                <p class="text-2xl font-bold mb-2">Skor Akhir: ${currentScore}%</p>
+                <p class="text-lg text-gray-600 mb-8">${message}</p>
+                <button onclick="resetQuiz()" class="btn-primary">CUBA LAGI</button>
+            `;
+        }
+
+        function updateScore() {
+            document.getElementById('current-score').innerText = currentScore;
+        }
+
+        window.onload = () => {
+            console.log("Aplikasi Rimba Seni Visual sedia digunakan.");
+        };
+    </script>
+</body>
+</html>
